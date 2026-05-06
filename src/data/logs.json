@@ -1,0 +1,2802 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-04-29T11:43:13.269Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "5.196.211.116 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 80,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-04-29T11:16:18.517Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 98,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-04-29T11:00:56.707Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 98,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-04-29T10:55:41.666Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "nodejs: GC pause: 141ms (heap: 512MB)",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Garbage-Collection-Pause im Node.js-Prozess",
+      "solution": "Bei wiederholten langen Pausen: --max-old-space-size erhöhen, Heap-Profile erstellen",
+      "confidence": 74,
+      "severity_score": 3
+    }
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-04-29T10:47:38.275Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "nginx: connect() failed (111: Connection refused) while connecting to upstream, client: 4.234.84.78",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Backend verweigert Verbindung – Service down",
+      "solution": "Backend-Service-Status prüfen, Port-Binding kontrollieren, Restart einleiten",
+      "confidence": 92,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-04-29T10:45:02.927Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 96,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-04-29T10:35:47.991Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #977265: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 91,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-04-29T10:35:10.354Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "kernel: TCP: out of memory -- consider tuning tcp_mem",
+    "analysis": {
+      "category": "System",
+      "cause": "Kernel-TCP-Memory-Pool erschöpft unter hoher Verbindungslast",
+      "solution": "sysctl net.ipv4.tcp_mem erhöhen, TIME_WAIT-Sockets prüfen, Connection-Pooling",
+      "confidence": 88,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-04-29T10:34:14.505Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "67.79.110.120 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 81,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-04-29T10:09:32.967Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 3105 (node) total-vm:2480354kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 102,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-04-29T09:54:51.841Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 5512ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 90,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-04-29T09:46:33.325Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 96,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-04-29T09:29:01.177Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 104,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-04-29T09:27:52.293Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=249.233.162.4 DST=10.0.0.5 PROTO=TCP SPT=1038 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 90,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-04-29T09:14:34.767Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 99,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-04-29T08:45:30.102Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 79,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-04-29T08:38:26.728Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 88,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-04-29T08:34:46.131Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 5839 (node) total-vm:2271696kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 97,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-04-29T08:11:14.146Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=170.248.120.228 DST=10.0.0.5 PROTO=TCP SPT=5218 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 90,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-04-29T07:55:21.061Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 101,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 21,
+    "timestamp": "2026-04-29T07:50:40.378Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE",
+    "analysis": {
+      "category": "System",
+      "cause": "Nginx-Prozess unerwartet beendet – Konfigurationsfehler oder Port-Konflikt",
+      "solution": "nginx -t ausführen, journalctl -u nginx prüfen, Port-Belegung mit ss -tlnp kontrollieren",
+      "confidence": 89,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 22,
+    "timestamp": "2026-04-29T07:50:22.482Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 99,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 23,
+    "timestamp": "2026-04-29T07:37:31.309Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 96,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 24,
+    "timestamp": "2026-04-29T07:25:37.176Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 83,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 25,
+    "timestamp": "2026-04-29T07:00:51.642Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "nginx: connect() failed (111: Connection refused) while connecting to upstream, client: 32.9.57.197",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Backend verweigert Verbindung – Service down",
+      "solution": "Backend-Service-Status prüfen, Port-Binding kontrollieren, Restart einleiten",
+      "confidence": 99,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 26,
+    "timestamp": "2026-04-29T06:47:16.602Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #971719: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 93,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 27,
+    "timestamp": "2026-04-29T06:46:45.981Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 89,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 28,
+    "timestamp": "2026-04-29T06:27:10.313Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 94,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 29,
+    "timestamp": "2026-04-29T06:19:59.471Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=17.241.81.116 DST=10.0.0.5 PROTO=TCP SPT=4509 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 88,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 30,
+    "timestamp": "2026-04-29T05:38:57.541Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "sshd[6505]: Failed password for invalid user admin from 216.34.74.251 port 55583 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 98,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 31,
+    "timestamp": "2026-04-29T05:34:42.242Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "223.246.8.197 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 71,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 32,
+    "timestamp": "2026-04-29T05:29:46.739Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "sshd[4307]: Accepted password for root from 133.88.87.56 port 56611 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Root-Login mit Passwort-Authentifizierung erfolgreich – Sicherheitsrichtlinie verletzt",
+      "solution": "PermitRootLogin no in sshd_config, ausschließlich SSH-Keys verwenden, sshd neu laden",
+      "confidence": 103,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 33,
+    "timestamp": "2026-04-29T05:16:48.366Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 4986 (node) total-vm:2234199kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 92,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 34,
+    "timestamp": "2026-04-29T04:52:25.507Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 101,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 35,
+    "timestamp": "2026-04-29T04:47:43.166Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nginx: upstream sent too big header while reading response header from upstream",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Response-Header überschreitet konfiguriertes Buffer-Limit",
+      "solution": "proxy_buffer_size und proxy_buffers in nginx.conf erhöhen",
+      "confidence": 85,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 36,
+    "timestamp": "2026-04-29T04:37:19.230Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 82,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 37,
+    "timestamp": "2026-04-29T04:37:06.078Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "nodejs: GC pause: 74ms (heap: 708MB)",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Garbage-Collection-Pause im Node.js-Prozess",
+      "solution": "Bei wiederholten langen Pausen: --max-old-space-size erhöhen, Heap-Profile erstellen",
+      "confidence": 73,
+      "severity_score": 3
+    }
+  },
+  {
+    "id": 38,
+    "timestamp": "2026-04-29T04:30:12.134Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 39,
+    "timestamp": "2026-04-29T04:15:53.639Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 82,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 40,
+    "timestamp": "2026-04-29T03:58:54.209Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "195.122.84.172 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 79,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 41,
+    "timestamp": "2026-04-29T03:51:10.293Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "35.146.61.159 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 69,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 42,
+    "timestamp": "2026-04-29T03:40:07.295Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 100,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 43,
+    "timestamp": "2026-04-29T03:34:14.462Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 91,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 44,
+    "timestamp": "2026-04-29T03:15:48.699Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 88,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 45,
+    "timestamp": "2026-04-29T03:09:11.728Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #247541: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 97,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 46,
+    "timestamp": "2026-04-29T03:07:05.298Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 83,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 47,
+    "timestamp": "2026-04-29T02:55:04.805Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 89,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 48,
+    "timestamp": "2026-04-29T02:40:02.526Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "caddy: panic serving request: runtime error: invalid memory address or nil pointer dereference",
+    "analysis": {
+      "category": "Application",
+      "cause": "Nil-Pointer-Dereferenzierung im Caddy-Handler – Service-Crash möglich",
+      "solution": "Caddy-Version aktualisieren, Stacktrace prüfen, fehlerhaftes Plugin deaktivieren",
+      "confidence": 94,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 49,
+    "timestamp": "2026-04-29T02:35:29.405Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 87,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 50,
+    "timestamp": "2026-04-29T02:26:59.662Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 97,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 51,
+    "timestamp": "2026-04-29T02:25:12.763Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 3296ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 85,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 52,
+    "timestamp": "2026-04-29T02:20:32.236Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 92,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 53,
+    "timestamp": "2026-04-29T02:13:22.614Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 84,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 54,
+    "timestamp": "2026-04-29T01:59:26.516Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 100,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 55,
+    "timestamp": "2026-04-29T01:48:24.896Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "113.205.131.175 - - \"GET /health HTTP/1.1\" 200 23 \"-\" \"kube-probe/1.27\"",
+    "analysis": {
+      "category": "Network",
+      "cause": "Routine-Healthcheck eines Monitoring-Systems",
+      "solution": "Keine Aktion erforderlich",
+      "confidence": 100,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 56,
+    "timestamp": "2026-04-29T01:47:42.907Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "nginx: connect() failed (111: Connection refused) while connecting to upstream, client: 198.79.241.63",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Backend verweigert Verbindung – Service down",
+      "solution": "Backend-Service-Status prüfen, Port-Binding kontrollieren, Restart einleiten",
+      "confidence": 94,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 57,
+    "timestamp": "2026-04-29T01:24:22.473Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 58,
+    "timestamp": "2026-04-29T01:12:32.227Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #666187: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 91,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 59,
+    "timestamp": "2026-04-29T01:08:46.982Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 82,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 60,
+    "timestamp": "2026-04-29T00:55:01.739Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "53.202.201.81 - - \"GET /health HTTP/1.1\" 200 23 \"-\" \"kube-probe/1.27\"",
+    "analysis": {
+      "category": "Network",
+      "cause": "Routine-Healthcheck eines Monitoring-Systems",
+      "solution": "Keine Aktion erforderlich",
+      "confidence": 101,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 61,
+    "timestamp": "2026-04-29T00:49:12.659Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 104,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 62,
+    "timestamp": "2026-04-29T00:39:40.200Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "228.146.68.75 - - \"GET /wp-admin/setup-config.php HTTP/1.1\" 404 196 \"-\" \"python-requests/2.28\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Automatisierter Scan nach WordPress-Schwachstellen",
+      "solution": "Scanner-IPs blockieren, fail2ban Regel für 404-Floods, sensible Pfade nicht öffentlich",
+      "confidence": 86,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 63,
+    "timestamp": "2026-04-29T00:33:29.670Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 5416 (node) total-vm:2623092kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 101,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 64,
+    "timestamp": "2026-04-29T00:26:58.518Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 77,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 65,
+    "timestamp": "2026-04-29T00:22:05.441Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE",
+    "analysis": {
+      "category": "System",
+      "cause": "Nginx-Prozess unerwartet beendet – Konfigurationsfehler oder Port-Konflikt",
+      "solution": "nginx -t ausführen, journalctl -u nginx prüfen, Port-Belegung mit ss -tlnp kontrollieren",
+      "confidence": 96,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 66,
+    "timestamp": "2026-04-29T00:16:38.536Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "5.163.173.97 - - \"GET /wp-admin/setup-config.php HTTP/1.1\" 404 196 \"-\" \"python-requests/2.28\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Automatisierter Scan nach WordPress-Schwachstellen",
+      "solution": "Scanner-IPs blockieren, fail2ban Regel für 404-Floods, sensible Pfade nicht öffentlich",
+      "confidence": 89,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 67,
+    "timestamp": "2026-04-28T23:22:09.356Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "nodejs: GC pause: 204ms (heap: 425MB)",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Garbage-Collection-Pause im Node.js-Prozess",
+      "solution": "Bei wiederholten langen Pausen: --max-old-space-size erhöhen, Heap-Profile erstellen",
+      "confidence": 78,
+      "severity_score": 3
+    }
+  },
+  {
+    "id": 68,
+    "timestamp": "2026-04-28T23:08:39.752Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "51.169.143.234 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 77,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 69,
+    "timestamp": "2026-04-28T23:01:23.982Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "nginx: upstream sent too big header while reading response header from upstream",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Response-Header überschreitet konfiguriertes Buffer-Limit",
+      "solution": "proxy_buffer_size und proxy_buffers in nginx.conf erhöhen",
+      "confidence": 93,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 70,
+    "timestamp": "2026-04-28T22:43:07.415Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 93%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 95,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 71,
+    "timestamp": "2026-04-28T22:26:04.111Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "sshd[8448]: Failed password for invalid user admin from 244.44.122.152 port 44351 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 92,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 72,
+    "timestamp": "2026-04-28T22:18:05.952Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "sshd[6120]: Accepted password for root from 79.89.213.93 port 54921 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Root-Login mit Passwort-Authentifizierung erfolgreich – Sicherheitsrichtlinie verletzt",
+      "solution": "PermitRootLogin no in sshd_config, ausschließlich SSH-Keys verwenden, sshd neu laden",
+      "confidence": 100,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 73,
+    "timestamp": "2026-04-28T21:59:15.884Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 84,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 74,
+    "timestamp": "2026-04-28T21:50:29.282Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #966852: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 94,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 75,
+    "timestamp": "2026-04-28T21:40:25.173Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "kernel: TCP: out of memory -- consider tuning tcp_mem",
+    "analysis": {
+      "category": "System",
+      "cause": "Kernel-TCP-Memory-Pool erschöpft unter hoher Verbindungslast",
+      "solution": "sysctl net.ipv4.tcp_mem erhöhen, TIME_WAIT-Sockets prüfen, Connection-Pooling",
+      "confidence": 85,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 76,
+    "timestamp": "2026-04-28T21:33:28.067Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 89,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 77,
+    "timestamp": "2026-04-28T21:23:07.094Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 83,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 78,
+    "timestamp": "2026-04-28T21:16:36.138Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 87,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 79,
+    "timestamp": "2026-04-28T21:11:35.004Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 4557ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 93,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 80,
+    "timestamp": "2026-04-28T20:55:16.714Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nginx: upstream sent too big header while reading response header from upstream",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Response-Header überschreitet konfiguriertes Buffer-Limit",
+      "solution": "proxy_buffer_size und proxy_buffers in nginx.conf erhöhen",
+      "confidence": 92,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 81,
+    "timestamp": "2026-04-28T20:50:49.252Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "nginx: connect() failed (111: Connection refused) while connecting to upstream, client: 171.159.220.61",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Backend verweigert Verbindung – Service down",
+      "solution": "Backend-Service-Status prüfen, Port-Binding kontrollieren, Restart einleiten",
+      "confidence": 96,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 82,
+    "timestamp": "2026-04-28T20:46:59.583Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 88%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 94,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 83,
+    "timestamp": "2026-04-28T20:40:47.977Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sshd[4338]: Failed password for invalid user admin from 33.12.15.215 port 46449 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 89,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 84,
+    "timestamp": "2026-04-28T20:20:30.627Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sshd[7846]: Failed password for invalid user admin from 15.92.199.68 port 59225 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 99,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 85,
+    "timestamp": "2026-04-28T20:20:19.687Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "228.105.30.125 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 69,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 86,
+    "timestamp": "2026-04-28T20:16:02.098Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "nginx: connect() failed (111: Connection refused) while connecting to upstream, client: 184.41.203.249",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Backend verweigert Verbindung – Service down",
+      "solution": "Backend-Service-Status prüfen, Port-Binding kontrollieren, Restart einleiten",
+      "confidence": 91,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 87,
+    "timestamp": "2026-04-28T20:06:20.890Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "156.180.159.68 - - \"GET /health HTTP/1.1\" 200 23 \"-\" \"kube-probe/1.27\"",
+    "analysis": {
+      "category": "Network",
+      "cause": "Routine-Healthcheck eines Monitoring-Systems",
+      "solution": "Keine Aktion erforderlich",
+      "confidence": 97,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 88,
+    "timestamp": "2026-04-28T20:01:58.777Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "158.18.72.87 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 89,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 89,
+    "timestamp": "2026-04-28T19:24:30.519Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "168.176.169.197 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 87,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 90,
+    "timestamp": "2026-04-28T19:22:20.626Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #983673: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 100,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 91,
+    "timestamp": "2026-04-28T19:09:39.154Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "110.159.140.195 - - \"GET /wp-admin/setup-config.php HTTP/1.1\" 404 196 \"-\" \"python-requests/2.28\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Automatisierter Scan nach WordPress-Schwachstellen",
+      "solution": "Scanner-IPs blockieren, fail2ban Regel für 404-Floods, sensible Pfade nicht öffentlich",
+      "confidence": 83,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 92,
+    "timestamp": "2026-04-28T18:58:42.074Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 94,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 93,
+    "timestamp": "2026-04-28T18:39:07.356Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 103,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 94,
+    "timestamp": "2026-04-28T18:37:17.898Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 98,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 95,
+    "timestamp": "2026-04-28T18:34:24.044Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "kernel: TCP: out of memory -- consider tuning tcp_mem",
+    "analysis": {
+      "category": "System",
+      "cause": "Kernel-TCP-Memory-Pool erschöpft unter hoher Verbindungslast",
+      "solution": "sysctl net.ipv4.tcp_mem erhöhen, TIME_WAIT-Sockets prüfen, Connection-Pooling",
+      "confidence": 85,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 96,
+    "timestamp": "2026-04-28T18:30:25.098Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "67.6.224.219 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 88,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 97,
+    "timestamp": "2026-04-28T18:18:09.028Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 87%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 91,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 98,
+    "timestamp": "2026-04-28T18:10:29.735Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "caddy: tls handshake error: remote error: tls: unknown certificate",
+    "analysis": {
+      "category": "Network",
+      "cause": "TLS-Handshake fehlgeschlagen – Client akzeptiert Zertifikat nicht",
+      "solution": "Zertifikatskette prüfen, Zwischenzertifikate einbinden, SNI-Konfiguration kontrollieren",
+      "confidence": 90,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 99,
+    "timestamp": "2026-04-28T18:06:09.798Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=74.178.7.76 DST=10.0.0.5 PROTO=TCP SPT=9637 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 88,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 100,
+    "timestamp": "2026-04-28T18:05:35.754Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "133.26.158.252 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 71,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 101,
+    "timestamp": "2026-04-28T18:03:55.014Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #823755: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 92,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 102,
+    "timestamp": "2026-04-28T18:00:44.188Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "133.232.164.91 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 77,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 103,
+    "timestamp": "2026-04-28T17:57:45.645Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "25.51.30.167 - - \"GET /health HTTP/1.1\" 200 23 \"-\" \"kube-probe/1.27\"",
+    "analysis": {
+      "category": "Network",
+      "cause": "Routine-Healthcheck eines Monitoring-Systems",
+      "solution": "Keine Aktion erforderlich",
+      "confidence": 94,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 104,
+    "timestamp": "2026-04-28T17:49:51.657Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sshd[3324]: Failed password for invalid user admin from 187.213.209.41 port 49601 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 93,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 105,
+    "timestamp": "2026-04-28T17:31:46.233Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 92%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 94,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 106,
+    "timestamp": "2026-04-28T17:30:05.628Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 77,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 107,
+    "timestamp": "2026-04-28T16:28:32.874Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "caddy: panic serving request: runtime error: invalid memory address or nil pointer dereference",
+    "analysis": {
+      "category": "Application",
+      "cause": "Nil-Pointer-Dereferenzierung im Caddy-Handler – Service-Crash möglich",
+      "solution": "Caddy-Version aktualisieren, Stacktrace prüfen, fehlerhaftes Plugin deaktivieren",
+      "confidence": 97,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 108,
+    "timestamp": "2026-04-28T16:27:37.272Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "kernel: TCP: out of memory -- consider tuning tcp_mem",
+    "analysis": {
+      "category": "System",
+      "cause": "Kernel-TCP-Memory-Pool erschöpft unter hoher Verbindungslast",
+      "solution": "sysctl net.ipv4.tcp_mem erhöhen, TIME_WAIT-Sockets prüfen, Connection-Pooling",
+      "confidence": 83,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 109,
+    "timestamp": "2026-04-28T16:25:56.389Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 97,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 110,
+    "timestamp": "2026-04-28T16:10:04.617Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "20.94.86.147 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 84,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 111,
+    "timestamp": "2026-04-28T15:55:58.368Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "kernel: TCP: out of memory -- consider tuning tcp_mem",
+    "analysis": {
+      "category": "System",
+      "cause": "Kernel-TCP-Memory-Pool erschöpft unter hoher Verbindungslast",
+      "solution": "sysctl net.ipv4.tcp_mem erhöhen, TIME_WAIT-Sockets prüfen, Connection-Pooling",
+      "confidence": 93,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 112,
+    "timestamp": "2026-04-28T15:50:03.208Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "148.53.149.134 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 76,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 113,
+    "timestamp": "2026-04-28T15:45:56.131Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "sshd[2523]: Accepted password for root from 185.242.74.183 port 58976 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Root-Login mit Passwort-Authentifizierung erfolgreich – Sicherheitsrichtlinie verletzt",
+      "solution": "PermitRootLogin no in sshd_config, ausschließlich SSH-Keys verwenden, sshd neu laden",
+      "confidence": 103,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 114,
+    "timestamp": "2026-04-28T15:45:09.176Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "187.157.0.195 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 73,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 115,
+    "timestamp": "2026-04-28T15:30:50.305Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 97,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 116,
+    "timestamp": "2026-04-28T15:28:47.017Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "nodejs: GC pause: 138ms (heap: 714MB)",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Garbage-Collection-Pause im Node.js-Prozess",
+      "solution": "Bei wiederholten langen Pausen: --max-old-space-size erhöhen, Heap-Profile erstellen",
+      "confidence": 81,
+      "severity_score": 3
+    }
+  },
+  {
+    "id": 117,
+    "timestamp": "2026-04-28T15:17:16.806Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 89,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 118,
+    "timestamp": "2026-04-28T15:17:07.669Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 5999ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 87,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 119,
+    "timestamp": "2026-04-28T15:12:50.405Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "231.65.12.218 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 72,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 120,
+    "timestamp": "2026-04-28T15:07:46.332Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=30.250.177.63 DST=10.0.0.5 PROTO=TCP SPT=8086 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 88,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 121,
+    "timestamp": "2026-04-28T15:05:32.902Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 84,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 122,
+    "timestamp": "2026-04-28T14:29:34.177Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "245.213.58.45 - - \"GET /wp-admin/setup-config.php HTTP/1.1\" 404 196 \"-\" \"python-requests/2.28\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Automatisierter Scan nach WordPress-Schwachstellen",
+      "solution": "Scanner-IPs blockieren, fail2ban Regel für 404-Floods, sensible Pfade nicht öffentlich",
+      "confidence": 85,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 123,
+    "timestamp": "2026-04-28T14:23:57.912Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 2736ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 94,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 124,
+    "timestamp": "2026-04-28T14:08:05.731Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "sshd[6155]: Accepted password for root from 32.74.91.68 port 50697 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Root-Login mit Passwort-Authentifizierung erfolgreich – Sicherheitsrichtlinie verletzt",
+      "solution": "PermitRootLogin no in sshd_config, ausschließlich SSH-Keys verwenden, sshd neu laden",
+      "confidence": 102,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 125,
+    "timestamp": "2026-04-28T14:06:25.336Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "143.76.167.19 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 90,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 126,
+    "timestamp": "2026-04-28T13:34:56.356Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "caddy: panic serving request: runtime error: invalid memory address or nil pointer dereference",
+    "analysis": {
+      "category": "Application",
+      "cause": "Nil-Pointer-Dereferenzierung im Caddy-Handler – Service-Crash möglich",
+      "solution": "Caddy-Version aktualisieren, Stacktrace prüfen, fehlerhaftes Plugin deaktivieren",
+      "confidence": 93,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 127,
+    "timestamp": "2026-04-28T13:34:07.242Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "235.32.63.36 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 89,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 128,
+    "timestamp": "2026-04-28T13:32:43.805Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "caddy: panic serving request: runtime error: invalid memory address or nil pointer dereference",
+    "analysis": {
+      "category": "Application",
+      "cause": "Nil-Pointer-Dereferenzierung im Caddy-Handler – Service-Crash möglich",
+      "solution": "Caddy-Version aktualisieren, Stacktrace prüfen, fehlerhaftes Plugin deaktivieren",
+      "confidence": 92,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 129,
+    "timestamp": "2026-04-28T13:26:43.412Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 97%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 95,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 130,
+    "timestamp": "2026-04-28T13:13:22.484Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "sshd[5310]: Failed password for invalid user admin from 227.187.26.21 port 46972 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 94,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 131,
+    "timestamp": "2026-04-28T13:08:43.047Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 132,
+    "timestamp": "2026-04-28T13:04:55.231Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 7723 (node) total-vm:3280695kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 99,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 133,
+    "timestamp": "2026-04-28T12:58:22.215Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "146.83.248.35 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 73,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 134,
+    "timestamp": "2026-04-28T12:45:59.607Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "sshd[3957]: Accepted password for root from 166.54.43.173 port 42222 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Root-Login mit Passwort-Authentifizierung erfolgreich – Sicherheitsrichtlinie verletzt",
+      "solution": "PermitRootLogin no in sshd_config, ausschließlich SSH-Keys verwenden, sshd neu laden",
+      "confidence": 100,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 135,
+    "timestamp": "2026-04-28T12:38:06.496Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "254.215.245.157 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 76,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 136,
+    "timestamp": "2026-04-28T12:34:54.600Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 83,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 137,
+    "timestamp": "2026-04-28T12:27:55.512Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 90,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 138,
+    "timestamp": "2026-04-28T12:23:37.518Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 96,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 139,
+    "timestamp": "2026-04-28T12:19:26.895Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "15.50.13.119 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 72,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 140,
+    "timestamp": "2026-04-28T12:05:11.292Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "kernel: TCP: out of memory -- consider tuning tcp_mem",
+    "analysis": {
+      "category": "System",
+      "cause": "Kernel-TCP-Memory-Pool erschöpft unter hoher Verbindungslast",
+      "solution": "sysctl net.ipv4.tcp_mem erhöhen, TIME_WAIT-Sockets prüfen, Connection-Pooling",
+      "confidence": 85,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 141,
+    "timestamp": "2026-04-28T12:04:12.590Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 104,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 142,
+    "timestamp": "2026-04-28T11:59:01.266Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 96,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 143,
+    "timestamp": "2026-04-28T11:32:07.883Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 95,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 144,
+    "timestamp": "2026-04-28T11:26:25.503Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE",
+    "analysis": {
+      "category": "System",
+      "cause": "Nginx-Prozess unerwartet beendet – Konfigurationsfehler oder Port-Konflikt",
+      "solution": "nginx -t ausführen, journalctl -u nginx prüfen, Port-Belegung mit ss -tlnp kontrollieren",
+      "confidence": 97,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 145,
+    "timestamp": "2026-04-28T11:00:40.548Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 79,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 146,
+    "timestamp": "2026-04-28T10:53:57.426Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 91,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 147,
+    "timestamp": "2026-04-28T10:49:15.065Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "253.173.193.71 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 74,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 148,
+    "timestamp": "2026-04-28T10:39:26.420Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sshd[1149]: Failed password for invalid user admin from 89.186.198.142 port 55019 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 91,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 149,
+    "timestamp": "2026-04-28T10:18:15.467Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 87,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 150,
+    "timestamp": "2026-04-28T10:15:08.753Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 87%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 93,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 151,
+    "timestamp": "2026-04-28T09:45:46.774Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 104,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 152,
+    "timestamp": "2026-04-28T09:45:43.767Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "nodejs: GC pause: 171ms (heap: 632MB)",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Garbage-Collection-Pause im Node.js-Prozess",
+      "solution": "Bei wiederholten langen Pausen: --max-old-space-size erhöhen, Heap-Profile erstellen",
+      "confidence": 79,
+      "severity_score": 3
+    }
+  },
+  {
+    "id": 153,
+    "timestamp": "2026-04-28T09:27:31.218Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 87,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 154,
+    "timestamp": "2026-04-28T09:26:41.995Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 155,
+    "timestamp": "2026-04-28T09:24:34.322Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 98,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 156,
+    "timestamp": "2026-04-28T09:21:54.340Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 2569 (node) total-vm:2168150kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 100,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 157,
+    "timestamp": "2026-04-28T09:08:00.981Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 82,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 158,
+    "timestamp": "2026-04-28T09:04:18.180Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "7.56.121.209 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 74,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 159,
+    "timestamp": "2026-04-28T08:43:19.526Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "248.120.200.176 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 94,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 160,
+    "timestamp": "2026-04-28T08:24:08.035Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=251.124.67.115 DST=10.0.0.5 PROTO=TCP SPT=2165 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 95,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 161,
+    "timestamp": "2026-04-28T08:23:20.676Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "nginx: connect() failed (111: Connection refused) while connecting to upstream, client: 9.158.70.174",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Backend verweigert Verbindung – Service down",
+      "solution": "Backend-Service-Status prüfen, Port-Binding kontrollieren, Restart einleiten",
+      "confidence": 100,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 162,
+    "timestamp": "2026-04-28T08:15:58.176Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "95.79.1.188 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 77,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 163,
+    "timestamp": "2026-04-28T07:56:39.981Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 86,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 164,
+    "timestamp": "2026-04-28T07:45:14.204Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "164.112.170.110 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 78,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 165,
+    "timestamp": "2026-04-28T07:38:21.774Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 6806 (node) total-vm:2526655kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 96,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 166,
+    "timestamp": "2026-04-28T07:30:16.662Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "129.98.136.56 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 76,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 167,
+    "timestamp": "2026-04-28T07:28:59.458Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 101,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 168,
+    "timestamp": "2026-04-28T06:50:09.169Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "250.120.75.179 - - \"POST /api/login HTTP/1.1\" 401 87 \"-\" \"curl/7.81.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Fehlgeschlagener Login-Versuch über curl – mögliches Credential-Stuffing",
+      "solution": "Rate-Limiting auf /api/login, Captcha nach 3 Fehlversuchen, IP-Blocking",
+      "confidence": 80,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 169,
+    "timestamp": "2026-04-28T06:10:54.646Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "105.204.54.17 - - \"GET /api/users/9999 HTTP/1.1\" 500 412 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Unbehandelte Exception im /api/users-Endpoint bei nicht existierender ID",
+      "solution": "Null-Checks ergänzen, 404 statt 500 zurückgeben, Error-Handler-Middleware verwenden",
+      "confidence": 90,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 170,
+    "timestamp": "2026-04-28T06:03:23.989Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 6138ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 85,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 171,
+    "timestamp": "2026-04-28T05:52:58.503Z",
+    "server_name": "Webserver-02",
+    "log_level": "error",
+    "raw_log_message": "systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE",
+    "analysis": {
+      "category": "System",
+      "cause": "Nginx-Prozess unerwartet beendet – Konfigurationsfehler oder Port-Konflikt",
+      "solution": "nginx -t ausführen, journalctl -u nginx prüfen, Port-Belegung mit ss -tlnp kontrollieren",
+      "confidence": 94,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 172,
+    "timestamp": "2026-04-28T05:52:24.112Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 3187ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 173,
+    "timestamp": "2026-04-28T05:42:37.940Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "114.106.187.27 - - \"GET /health HTTP/1.1\" 200 23 \"-\" \"kube-probe/1.27\"",
+    "analysis": {
+      "category": "Network",
+      "cause": "Routine-Healthcheck eines Monitoring-Systems",
+      "solution": "Keine Aktion erforderlich",
+      "confidence": 100,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 174,
+    "timestamp": "2026-04-28T05:12:02.946Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "sshd[8650]: Failed password for invalid user admin from 135.250.43.200 port 59150 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Brute-Force-Angriff auf SSH-Dienst von externer IP",
+      "solution": "fail2ban aktivieren, SSH-Key-Auth erzwingen, Port wechseln, Root-Login deaktivieren",
+      "confidence": 95,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 175,
+    "timestamp": "2026-04-28T05:06:40.780Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 5706ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 176,
+    "timestamp": "2026-04-28T05:06:39.938Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "UFW BLOCK: IN=eth0 OUT= SRC=227.207.112.65 DST=10.0.0.5 PROTO=TCP SPT=3532 DPT=3306",
+    "analysis": {
+      "category": "Security",
+      "cause": "Externer Zugriffsversuch auf MySQL-Port von nicht autorisierter IP",
+      "solution": "Firewall-Regeln verschärfen, MySQL nur auf localhost binden, IP-Whitelist pflegen",
+      "confidence": 87,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 177,
+    "timestamp": "2026-04-28T05:05:03.148Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 81,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 178,
+    "timestamp": "2026-04-28T05:02:31.382Z",
+    "server_name": "Webserver-03",
+    "log_level": "error",
+    "raw_log_message": "173.154.12.93 - - \"GET /admin HTTP/1.1\" 403 145 \"-\" \"Mozilla/5.0\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Zugriffsversuch auf geschützten Admin-Bereich ohne Berechtigung",
+      "solution": "Audit-Log prüfen, Zugriffsmuster analysieren, ggf. WAF-Regel ergänzen",
+      "confidence": 68,
+      "severity_score": 4
+    }
+  },
+  {
+    "id": 179,
+    "timestamp": "2026-04-28T04:45:47.561Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "disk: /var/log usage at 85%",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Log-Partition fast voll – Service-Ausfall möglich",
+      "solution": "logrotate konfigurieren, alte Logs archivieren, Partition vergrößern",
+      "confidence": 93,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 180,
+    "timestamp": "2026-04-28T04:17:14.551Z",
+    "server_name": "Webserver-01",
+    "log_level": "critical",
+    "raw_log_message": "kernel: Out of memory: Killed process 8993 (node) total-vm:3481623kB",
+    "analysis": {
+      "category": "Performance",
+      "cause": "OOM-Killer hat Node-Prozess wegen Speichermangel beendet",
+      "solution": "RAM aufrüsten, Memory-Leak im Code suchen (heap snapshots), Swap konfigurieren",
+      "confidence": 102,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 181,
+    "timestamp": "2026-04-28T04:16:13.239Z",
+    "server_name": "Webserver-01",
+    "log_level": "error",
+    "raw_log_message": "systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE",
+    "analysis": {
+      "category": "System",
+      "cause": "Nginx-Prozess unerwartet beendet – Konfigurationsfehler oder Port-Konflikt",
+      "solution": "nginx -t ausführen, journalctl -u nginx prüfen, Port-Belegung mit ss -tlnp kontrollieren",
+      "confidence": 89,
+      "severity_score": 8
+    }
+  },
+  {
+    "id": 182,
+    "timestamp": "2026-04-28T04:15:55.100Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: EXT4-fs error (device sda1): ext4_lookup:1701: inode #714986: corrupted",
+    "analysis": {
+      "category": "System",
+      "cause": "Dateisystem-Korruption auf primärer Partition",
+      "solution": "Sofort Backup, fsck im Recovery-Modus, Hardware-SMART-Werte prüfen",
+      "confidence": 101,
+      "severity_score": 10
+    }
+  },
+  {
+    "id": 183,
+    "timestamp": "2026-04-28T02:53:20.943Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "231.252.206.178 - - \"GET /health HTTP/1.1\" 200 23 \"-\" \"kube-probe/1.27\"",
+    "analysis": {
+      "category": "Network",
+      "cause": "Routine-Healthcheck eines Monitoring-Systems",
+      "solution": "Keine Aktion erforderlich",
+      "confidence": 98,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 184,
+    "timestamp": "2026-04-28T02:53:20.494Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "nginx: upstream sent too big header while reading response header from upstream",
+    "analysis": {
+      "category": "Network",
+      "cause": "Upstream-Response-Header überschreitet konfiguriertes Buffer-Limit",
+      "solution": "proxy_buffer_size und proxy_buffers in nginx.conf erhöhen",
+      "confidence": 93,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 185,
+    "timestamp": "2026-04-28T02:51:36.511Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "62.174.180.216 - - \"GET /wp-admin/setup-config.php HTTP/1.1\" 404 196 \"-\" \"python-requests/2.28\"",
+    "analysis": {
+      "category": "Application",
+      "cause": "Automatisierter Scan nach WordPress-Schwachstellen",
+      "solution": "Scanner-IPs blockieren, fail2ban Regel für 404-Floods, sensible Pfade nicht öffentlich",
+      "confidence": 86,
+      "severity_score": 5
+    }
+  },
+  {
+    "id": 186,
+    "timestamp": "2026-04-28T02:41:42.253Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "cron: (root) CMD (/usr/bin/certbot renew --quiet)",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplante Certbot-Erneuerung",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 95,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 187,
+    "timestamp": "2026-04-28T02:39:58.150Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy",
+    "analysis": {
+      "category": "Security",
+      "cause": "Wiederholt fehlerhafte sudo-Authentifizierung – möglicher Privilegien-Eskalationsversuch",
+      "solution": "sudo-Logs prüfen, betroffenen User informieren, ggf. Konto temporär sperren",
+      "confidence": 80,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 188,
+    "timestamp": "2026-04-28T02:38:24.836Z",
+    "server_name": "Webserver-01",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 95,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 189,
+    "timestamp": "2026-04-28T02:23:15.006Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 104,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 190,
+    "timestamp": "2026-04-28T02:22:23.959Z",
+    "server_name": "Webserver-02",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 7575ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 92,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 191,
+    "timestamp": "2026-04-28T02:21:25.589Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "sshd[1240]: Accepted password for root from 207.201.130.254 port 42915 ssh2",
+    "analysis": {
+      "category": "Security",
+      "cause": "Root-Login mit Passwort-Authentifizierung erfolgreich – Sicherheitsrichtlinie verletzt",
+      "solution": "PermitRootLogin no in sshd_config, ausschließlich SSH-Keys verwenden, sshd neu laden",
+      "confidence": 98,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 192,
+    "timestamp": "2026-04-28T02:01:47.987Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "caddy: upstream timeout: dial tcp 127.0.0.1:3000: i/o timeout",
+    "analysis": {
+      "category": "Network",
+      "cause": "Backend-Service auf Port 3000 nicht erreichbar – Timeout im Upstream",
+      "solution": "PM2-Status prüfen (pm2 ls), Backend-Logs analysieren, Health-Check einrichten",
+      "confidence": 91,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 193,
+    "timestamp": "2026-04-28T01:53:08.507Z",
+    "server_name": "Webserver-03",
+    "log_level": "warning",
+    "raw_log_message": "systemd: CPU usage above 90% for 5 minutes on service nginx.service",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Anhaltend hohe CPU-Auslastung im Webserver-Prozess",
+      "solution": "Worker-Prozesse erhöhen, Caching aktivieren, Traffic-Quelle analysieren (top/htop)",
+      "confidence": 79,
+      "severity_score": 7
+    }
+  },
+  {
+    "id": 194,
+    "timestamp": "2026-04-28T01:48:25.290Z",
+    "server_name": "Webserver-03",
+    "log_level": "info",
+    "raw_log_message": "nodejs: GC pause: 198ms (heap: 381MB)",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Garbage-Collection-Pause im Node.js-Prozess",
+      "solution": "Bei wiederholten langen Pausen: --max-old-space-size erhöhen, Heap-Profile erstellen",
+      "confidence": 77,
+      "severity_score": 3
+    }
+  },
+  {
+    "id": 195,
+    "timestamp": "2026-04-28T01:36:38.871Z",
+    "server_name": "Webserver-02",
+    "log_level": "critical",
+    "raw_log_message": "caddy: panic serving request: runtime error: invalid memory address or nil pointer dereference",
+    "analysis": {
+      "category": "Application",
+      "cause": "Nil-Pointer-Dereferenzierung im Caddy-Handler – Service-Crash möglich",
+      "solution": "Caddy-Version aktualisieren, Stacktrace prüfen, fehlerhaftes Plugin deaktivieren",
+      "confidence": 99,
+      "severity_score": 9
+    }
+  },
+  {
+    "id": 196,
+    "timestamp": "2026-04-28T00:54:22.836Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "systemd[1]: Started Daily apt download activities.",
+    "analysis": {
+      "category": "System",
+      "cause": "Geplanter apt-Update-Download",
+      "solution": "Keine Aktion erforderlich – Routine-Task",
+      "confidence": 103,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 197,
+    "timestamp": "2026-04-28T00:14:39.681Z",
+    "server_name": "Webserver-02",
+    "log_level": "info",
+    "raw_log_message": "caddy: certificate obtained successfully {\"identifier\":\"example.com\"}",
+    "analysis": {
+      "category": "Network",
+      "cause": "Reguläre Let's-Encrypt Zertifikatserneuerung",
+      "solution": "Keine Aktion erforderlich – automatischer Prozess",
+      "confidence": 97,
+      "severity_score": 1
+    }
+  },
+  {
+    "id": 198,
+    "timestamp": "2026-04-28T00:11:49.572Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 7491ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 86,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 199,
+    "timestamp": "2026-04-28T00:08:17.193Z",
+    "server_name": "Webserver-01",
+    "log_level": "warning",
+    "raw_log_message": "nodejs: Slow query detected: SELECT * FROM logs took 5720ms",
+    "analysis": {
+      "category": "Performance",
+      "cause": "Langsame DB-Query ohne Index auf häufig gefiltertes Feld",
+      "solution": "Index auf timestamp/server_id setzen, EXPLAIN ANALYZE ausführen, Query optimieren",
+      "confidence": 88,
+      "severity_score": 6
+    }
+  },
+  {
+    "id": 200,
+    "timestamp": "2026-04-28T00:00:33.457Z",
+    "server_name": "Webserver-03",
+    "log_level": "critical",
+    "raw_log_message": "kernel: [UFW BLOCK] possible SYN flood on port 443. Sending cookies.",
+    "analysis": {
+      "category": "Security",
+      "cause": "SYN-Flood-Angriff – möglicher DDoS auf HTTPS-Endpoint",
+      "solution": "Rate-Limiting im Reverse-Proxy, Cloudflare oder Hetzner DDoS-Schutz aktivieren, tcp_syncookies prüfen",
+      "confidence": 96,
+      "severity_score": 10
+    }
+  }
+]
